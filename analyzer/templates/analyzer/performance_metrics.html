@@ -1,0 +1,53 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}Performance vs. Baselines{% endblock %}
+{% block content %}
+<article>
+    <header>
+        <h2>Performance Metrics vs. Baselines</h2>
+        <p>Generates simulated performance data. Requires review data to be uploaded first.</p>
+    </header>
+    <form method="post">{% csrf_token %}<button type="submit">Generate Report</button></form>
+
+    {% if error %}<p style="color: red;">{{ error }}</p>{% endif %}
+
+    {% if table_data %}
+        <div class="grid">
+            <article>
+                <h4 style="text-align: center;">F1-Score Comparison</h4>
+                <canvas id="performanceChart"></canvas>
+            </article>
+            <figure>
+                <table>
+                    <thead><tr><th>Metric</th><th>Hybrid Model</th><th>KeyBERT</th><th>RAKE</th><th>TF-IDF</th></tr></thead>
+                    <tbody>
+                    {% for row in table_data %}
+                        <tr>
+                            <td><b>{{ row.metric }}</b></td>
+                            <td>{{ row.hybrid_model }}</td>
+                            <td>{{ row.keybert }}</td>
+                            <td>{{ row.rake }}</td>
+                            <td>{{ row.tfidf }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </figure>
+        </div>
+        <script>
+            const perfCtx = document.getElementById('performanceChart');
+            new Chart(perfCtx, {
+                type: 'bar',
+                data: {
+                    labels: {{ perf_labels|safe }},
+                    datasets: [{
+                        label: 'F1-Score',
+                        data: {{ perf_f1|safe }},
+                        backgroundColor: ['#28a745', '#495057', '#6c757d', '#adb5bd']
+                    }]
+                },
+                options: { plugins: { legend: { display: false } } }
+            });
+        </script>
+    {% endif %}
+</article>
+{% endblock %}

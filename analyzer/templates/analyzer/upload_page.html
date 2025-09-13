@@ -1,0 +1,15 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}Upload Data{% endblock %}
+{% block content %}
+<article>
+    <header><h2>Upload Data for Analysis</h2><p>Provide your datasets to generate dynamic reports.</p></header>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="reviews_file"><b>1. User Reviews File (.txt or .xlsx)</b><small> (Required)</small></label>
+        <input type="file" name="reviews_file" required>
+        <label for="benchmark_file"><b>2. Benchmark File (.xlsx)</b><small> (Optional, for Confusion Matrix)</small></label>
+        <input type="file" name="benchmark_file">
+        <button type="submit">Process Data and Go to Analyzer</button>
+    </form>
+</article>
+{% endblock %}

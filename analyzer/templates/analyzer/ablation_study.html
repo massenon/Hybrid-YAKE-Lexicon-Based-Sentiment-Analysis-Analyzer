@@ -1,0 +1,61 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}Ablation Study{% endblock %}
+{% block content %}
+<article>
+    <header>
+        <h2>Ablation Study of Model Components</h2>
+        <p>This report runs the different configurations of the model on your uploaded review data to show the incremental performance benefit of each component. Requires review data to be uploaded first.</p>
+    </header>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Generate Ablation Study Report</button>
+    </form>
+
+    {% if error %}
+        <p style="color: var(--pico-color-red-500);"><strong>Error:</strong> {{ error }}</p>
+    {% endif %}
+
+    {% if ablation_data %}
+        <div class="grid">
+            <figure>
+                <table>
+                    <thead>
+                        <tr><th>Configuration</th><th>Precision</th><th>Recall</th><th>F1-Score</th></tr>
+                    </thead>
+                    <tbody>
+                    {% for row in ablation_data %}
+                        <tr>
+                            <td>{{ row.config }}</td>
+                            <td>{{ row.precision }}</td>
+                            <td>{{ row.recall }}</td>
+                            <td>{{ row.f1_score }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </figure>
+            <article>
+                <h4 style="text-align: center;">F1-Score Improvement</h4>
+                <canvas id="ablationChart"></canvas>
+            </article>
+        </div>
+        <script>
+            const ablationCtx = document.getElementById('ablationChart');
+            new Chart(ablationCtx, {
+                type: 'line',
+                data: {
+                    labels: {{ ablation_labels|safe }},
+                    datasets: [{
+                        label: 'F1-Score',
+                        data: {{ ablation_f1|safe }},
+                        borderColor: '#c71585',
+                        backgroundColor: 'rgba(199, 21, 133, 0.2)',
+                        fill: true,
+                        tension: 0.1
+                    }]
+                }
+            });
+        </script>
+    {% endif %}
+</article>
+{% endblock %}

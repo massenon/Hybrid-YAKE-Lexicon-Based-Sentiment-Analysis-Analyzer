@@ -1,0 +1,60 @@
+# Gestion du Diabète
+glycémie
+journal a1c
+dose d'insuline
+comptage des glucides
+hypoglycémie
+tendance du glucose
+calculateur de bolus
+lecteur de glycémie
+
+# Fitness et Activité
+compteur de pas
+dépense calorique
+moniteur de fréquence cardiaque
+planificateur d'entraînement
+suivi gps
+journal d'activité
+cycle de sommeil
+suivi du sommeil
+
+# Santé Mentale et Bien-être
+suivi de l'humeur
+méditation guidée
+exercices de tcc
+soulagement de l'anxiété
+gestion du stress
+exercices de respiration
+journalisation
+ligne d'assistance en cas de crise
+
+# Gestion des Médicaments
+rappel de pilules
+historique des médicaments
+interaction médicamenteuse
+renouvellement d'ordonnance
+rapport d'observance
+suivi de la posologie
+rappel de médicaments
+
+# Santé Générale et Données
+vérificateur de symptômes
+prise de rendez-vous
+confidentialité des données
+synchroniser avec les appareils
+dossiers de santé
+télémédecine
+exportation de données
+interface utilisateur
+lent
+plante
+échoue
+performance
+utilisabilité
+sécurité
+compatibilité
+bogue
+mise à jour
+demande de fonctionnalité
+problème de connexion
+consommation de batterie

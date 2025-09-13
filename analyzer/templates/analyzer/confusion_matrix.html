@@ -1,0 +1,45 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}Confusion Matrix{% endblock %}
+{% block content %}
+<article>
+    <header>
+        <h2>Dynamic Confusion Matrix for FR/NFR Classification</h2>
+        <p>This report runs the model on your uploaded benchmark file and compares the model's predictions against the ground truth labels to generate a confusion matrix.</p>
+    </header>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Generate Confusion Matrix</button>
+    </form>
+
+    {% if error %}
+        <p style="color: var(--pico-color-red-500);"><strong>Error:</strong> {{ error }}</p>
+    {% endif %}
+
+    {% if confusion_data %}
+        <h3>Overall Accuracy: {{ confusion_data.accuracy }}</h3>
+        <figure>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th scope="col">Predicted: FR</th>
+                        <th scope="col">Predicted: NFR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Actual: FR</th>
+                        <td><b>{{ confusion_data.matrix.FR.FR }} (TP)</b></td>
+                        <td>{{ confusion_data.matrix.FR.NFR }} (FN)</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Actual: NFR</th>
+                        <td>{{ confusion_data.matrix.NFR.FR }} (FP)</td>
+                        <td><b>{{ confusion_data.matrix.NFR.NFR }} (TN)</b></td>
+                    </tr>
+                </tbody>
+            </table>
+        </figure>
+    {% endif %}
+</article>
+{% endblock %}

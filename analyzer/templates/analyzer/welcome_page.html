@@ -1,0 +1,41 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<article>
+<header>
+<hgroup>
+<h1>Welcome to the Hybrid YAKE-Lexicon-Based Sentiment Analysis Analyzer</h1>
+<h2>A research prototype for automated software requirements engineering.</h2>
+</hgroup>
+</header>
+
+<p>
+This system is the practical implementation of the research entitled <em>"Development of a Model for Automated Extraction and Classification of Software Features from Mobile Application User Reviews"</em>. It provides a powerful tool for transforming raw and unstructured user feedback, primarily from the mHealth (mobile health) field, into a prioritized list of actionable software requirements. </p>
+
+<h3>Key Model Features</h3>
+<div class="grid">
+<article>
+<h4>Automated Feature Extraction</h4>
+<p>Uses the YAKE! algorithm, N-gram analysis, and a domain-specific lexicon to identify and evaluate relevant software features.</p>
+</article>
+<article>
+<h4>Multilingual Analysis</h4>
+<p>Automatically detects the language of each review to apply appropriate linguistic models, ensuring robust, cross-lingual analysis.</p>
+</article>
+<article>
+<h4>Requirements Classification</h4>
+<p>Employs K-Means clustering on semantic vectors to group features and classify them as Functional Requirements (FR) or Non-Functional Requirements (NFR).</p>
+</article>
+<article>
+<h4>Data-Driven Prioritization</h4>
+<p>Integrates statistical relevance, user sentiment, and frequency to calculate a final importance score and assign a priority level to each requirement.</p>
+</article>
+</div>
+
+<footer>
+<p>Ready to analyze your data? Click the button below to get started.</p>
+<a href="{% url 'upload_page' %}" role="button" class="contrast">Get started by uploading data</a>
+</footer>
+</article>
+{% endblock %}

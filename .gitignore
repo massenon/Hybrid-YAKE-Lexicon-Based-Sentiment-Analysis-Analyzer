@@ -1,0 +1,19 @@
+# Python virtual environment
+venv/
+
+# Django specific
+db.sqlite3
+*.log
+
+# Large model files
+/models/
+*.gz
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE and OS files
+.idea/
+.vscode/
+*.DS_Store

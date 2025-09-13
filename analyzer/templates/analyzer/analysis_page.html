@@ -1,0 +1,137 @@
+{% extends 'analyzer/base.html' %}
+{% block title %}Interactive Analyzer{% endblock %}
+{% block content %}
+    <article>
+        <header>
+            <h2>Hybrid YAKE-Lexicon-Based Sentiment Analysis Analyzer</h2>
+            <p>
+                This page allows you to run the analysis pipeline step-by-step on the review data you have uploaded.
+                If no data is loaded, please go to the "Upload New Data" page first.
+            </p>
+            <p>
+                <strong>Instructions:</strong> Begin by uploading your review data. Then, use the buttons below to run the analysis pipeline step-by-step and see how raw user feedback is transformed into actionable insights.
+            </p>
+        </header>
+        <form method="post">
+            {% csrf_token %}
+            <!-- This hidden field persists the uploaded reviews across different button clicks on this page -->
+            <label for="reviews_text"><h3>1. Input Reviews</h3></label>
+            <input type="hidden" name="reviews_text_hidden" value="{{ reviews_submitted }}">
+            <label for="reviews_file">Or Upload File (.txt, .xlsx)</label>
+            <input type="file" name="reviews_file">
+            <hr>
+            
+            <h3>2. Run Analysis Steps</h3>
+            <div class="grid">
+                <button type="submit" name="action" value="extract_keywords">1. Extract Keywords</button>
+                <button type="submit" name="action" value="analyze_sentiment">2. Analyze Sentiment</button>
+                <button type="submit" name="action" value="classify">3. Classify Requirements</button>
+                <button type="submit" name="action" value="prioritize">4. Prioritize Requirements</button>
+            </div>
+        </form>
+    </article>
+
+    {% if step1_results %}
+    <article>
+        <header><h3>Step 1: Keyword Extraction Results</h3></header>
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>YAKE Score</th>
+                    <th>mHealth Term</th>
+                    <th>Boosted Score</th>
+                    <th>N-gram</th>
+                    <th>Review Snippet</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in step1_results %}
+                <tr>
+                    <td>{{ row.feature }}</td>
+                    <td>{{ row.yake_score }}</td>
+                    <td>{{ row.is_mhealth_term }}</td>
+                    <td>{{ row.boosted_score }}</td>
+                    <td>{{ row.is_ngram }}</td>
+                    <td>{{ row.review_snippet }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+    {% endif %}
+
+    {% if step2_results %}
+    <article>
+        <header><h3>Step 2: Detailed Sentiment Analysis</h3></header>
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Compound Score</th>
+                    <th>Positivity</th>
+                    <th>Negativity</th>
+                    <th>Neutrality</th>
+                    <th>Detected Negations</th>
+                    <th>Detected Intensifiers</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in step2_results %}
+                <tr>
+                    <td>{{ row.feature }}</td>
+                    <td>{{ row.compound_score }}</td>
+                    <td>{{ row.positivity }}</td>
+                    <td>{{ row.negativity }}</td>
+                    <td>{{ row.neutrality }}</td>
+                    <td>{{ row.detected_negations }}</td>
+                    <td>{{ row.detected_intensifiers }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+    {% endif %}
+    
+    {% if step3_results %}
+    <article>
+        <header><h3>Step 3: Classification Results</h3></header>
+        <table>
+            <thead>
+                <tr><th>Feature</th><th>Type</th><th>Sub-Type</th><th>Cluster ID</th></tr>
+            </thead>
+            <tbody>
+                {% for row in step3_results %}
+                <tr>
+                    <td>{{ row.feature }}</td>
+                    <td>{{ row.type }}</td>
+                    <td>{{ row.sub_type }}</td>
+                    <td>{{ row.cluster }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+    {% endif %}
+
+    {% if step4_results %}
+    <article>
+        <header><h3>Step 4: Final Prioritized Requirements</h3></header>
+        <table>
+            <thead>
+                <tr><th>Feature</th><th>Requirement Type</th><th>Assigned Priority</th><th>Avg. Sentiment</th></tr>
+            </thead>
+            <tbody>
+                {% for row in step4_results %}
+                <tr>
+                    <td>{{ row.feature }}</td>
+                    <td>{{ row.type }}</td>
+                    <td>{{ row.priority }}</td>
+                    <td>{{ row.sentiment|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </article>
+    {% endif %}
+{% endblock %}

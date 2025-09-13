@@ -1,0 +1,60 @@
+# Gestión de Diabetes
+glucosa en sangre
+registro de a1c
+dosis de insulina
+conteo de carbohidratos
+hipoglucemia
+tendencia de glucosa
+calculadora de bolo
+medidor de glucosa
+
+# Fitness y Actividad
+contador de pasos
+quema de calorías
+monitor de frecuencia cardíaca
+planificador de ejercicios
+seguimiento por gps
+registro de actividad
+ciclo de sueño
+seguimiento del sueño
+
+# Salud Mental y Bienestar
+seguimiento del estado de ánimo
+meditación guiada
+ejercicios de tcc
+alivio de la ansiedad
+manejo del estrés
+ejercicios de respiración
+diario
+línea de crisis
+
+# Gestión de Medicamentos
+recordatorio de pastillas
+historial de medicación
+interacción de medicamentos
+resurtido de recetas
+informe de adherencia
+seguimiento de dosis
+recordatorio de medicación
+
+# Salud General y Datos
+verificador de síntomas
+programación de citas
+privacidad de datos
+sincronizar con dispositivos
+registros de salud
+telemedicina
+exportación de datos
+interfaz de usuario
+lento
+falla
+cuelga
+rendimiento
+usabilidad
+seguridad
+compatibilidad
+error
+actualización
+solicitud de función
+problema de inicio de sesión
+consumo de batería

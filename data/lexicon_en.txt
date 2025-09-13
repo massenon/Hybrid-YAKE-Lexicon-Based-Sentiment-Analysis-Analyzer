@@ -1,0 +1,60 @@
+# Diabetes Management
+blood glucose
+a1c logging
+insulin dose
+carb counting
+hypoglycemia
+glucose trend
+bolus calculator
+glucose meter
+
+# Fitness & Activity
+step counter
+calorie burn
+heart rate monitoring
+workout planner
+gps tracking
+activity log
+sleep cycle
+sleep tracking
+
+# Mental Health & Wellness
+mood tracking
+guided meditation
+cbt exercises
+anxiety relief
+stress management
+breathing exercises
+journaling
+crisis helpline
+
+# Medication Management
+pill reminder
+medication history
+drug interaction
+prescription refill
+adherence report
+dosage tracker
+medication reminder
+
+# General Health & Data
+symptom checker
+appointment scheduling
+data privacy
+sync with devices
+health records
+telemedicine
+data export
+user interface
+slow
+crashes
+fails
+performance
+usability
+security
+compatibility
+bug
+update
+feature request
+login issue
+battery drain

@@ -1,0 +1,60 @@
+# Diabetes-Management
+blutzucker
+a1c-protokollierung
+insulindosis
+kohlenhydratzählung
+hypoglykämie
+glukosetrend
+bolusrechner
+blutzuckermessgerät
+
+# Fitness & Aktivität
+schrittzähler
+kalorienverbrauch
+herzfrequenzüberwachung
+trainingsplaner
+gps-ortung
+aktivitätsprotokoll
+schlafzyklus
+schlaftracking
+
+# Psychische Gesundheit & Wohlbefinden
+stimmungsverfolgung
+geführte meditation
+kvt-übungen
+angstlinderung
+stressbewältigung
+atemübungen
+tagebuch schreiben
+krisen-hotline
+
+# Medikamenten-Management
+pillenerinnerung
+medikamentenhistorie
+arzneimittelwechselwirkung
+rezeptnachfüllung
+therapietreue-bericht
+dosierungs-tracker
+medikamentenerinnerung
+
+# Allgemeine Gesundheit & Daten
+symptom-checker
+terminplanung
+datenschutz
+mit geräten synchronisieren
+gesundheitsakten
+telemedizin
+datenexport
+benutzeroberfläche
+langsam
+abstürzt
+schlägt fehl
+leistung
+benutzerfreundlichkeit
+sicherheit
+kompatibilität
+fehler
+aktualisierung
+funktionswunsch
+anmeldeproblem
+batterieverbrauch
